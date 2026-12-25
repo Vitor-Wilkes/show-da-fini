@@ -1,0 +1,98 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 30%,#2b3fb8,#0b0f45 60%,#04051c);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid #ffd23f;background:#141b6e;border-radius:999px;padding:.55em 1.1em}
+button:disabled{opacity:.35;cursor:default}
+.ouro{color:#ffd23f}
+.principal{background:#ffd23f;color:#1a1455;font-weight:bold}
+.pergunta{background:#0d1257;border:3px solid #ffd23f;border-radius:1em;padding:.8em 1em;text-align:center;font-weight:bold}
+.op{display:flex;align-items:center;gap:.6em;text-align:left;width:100%;background:#141b6e;border:2px solid #7f8cff;border-radius:999px;padding:.6em 1em}
+.op b{color:#ffd23f}
+.op.sel{background:#d98a00;border-color:#fff}.op.certa{background:#108a3a;border-color:#fff}.op.errada{background:#b3202c;border-color:#fff}
+.op.fora{visibility:hidden}
+.op.sel b,.op.certa b,.op.errada b{color:#fff}
+.avatar{border-radius:50%;object-fit:cover;border:3px solid #ffd23f;display:block}
+.cartas{display:flex;gap:.6em;justify-content:center}
+.carta{width:4.2em;height:6em;border-radius:.6em;border:3px solid #fff;background:repeating-linear-gradient(45deg,#b3202c,#b3202c 8px,#8d1520 8px,#8d1520 16px);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.3em;padding:0}
+.carta.virada{background:#fff;color:#b3202c;opacity:1}
+
+/* ===== visual e animações ===== */
+body{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:"Lilita One","Fredoka",sans-serif;font-weight:400;letter-spacing:.02em}
+h1{animation:brilho 2.4s ease-in-out infinite}
+#luzes{position:fixed;inset:-60vmax;z-index:-2;pointer-events:none;background:repeating-conic-gradient(from 0deg,#ffffff0d 0 7deg,transparent 7deg 20deg);animation:gira 90s linear infinite}
+#confete{position:fixed;inset:0;pointer-events:none;z-index:20}
+.pata{position:fixed;bottom:-60px;opacity:.16;z-index:-1;pointer-events:none;animation:sobe linear infinite}
+button{transition:transform .15s,box-shadow .15s,background .25s}
+button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 0 1em #ffd23f90}
+button:not(:disabled):active{transform:scale(.95)}
+.principal{background:linear-gradient(#ffe681,#ffb800);animation:pulsa 1.4s ease-in-out infinite}
+.pergunta{background:linear-gradient(#1d2894,#0a0e45);box-shadow:0 0 1.2em #ffd23f66,inset 0 0 1.5em #4b5cff55}
+.op{background:linear-gradient(#2431a8,#0f1558);box-shadow:0 .25em 0 #05072a}
+.op b{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;flex:none;border-radius:50%;background:#ffd23f;color:#1a1455}
+.op.sel{background:linear-gradient(#ffb52e,#c66f00);animation:pulsa .9s ease-in-out infinite}
+.op.certa{background:linear-gradient(#2fd06a,#0b7a32);animation:acerto .45s ease-in-out 4}
+.op.errada{background:linear-gradient(#ee4552,#8f1520);animation:treme .5s}
+.op.sel b,.op.certa b,.op.errada b{background:#fff;color:#1a1455}
+.cartao{background:linear-gradient(#1c2580,#0a0e45);box-shadow:0 .4em 1em #0007}
+.carta{box-shadow:0 .4em .8em #0008}
+.carta:not(.virada){animation:balanca 1.6s ease-in-out infinite}
+.carta.virada{animation:vira .7s ease-out}
+.entra .pergunta{animation:cai .55s cubic-bezier(.2,1.5,.5,1) both}
+.entra .op{animation:desliza .5s ease-out .35s both}
+.entra .op:nth-of-type(2){animation-delay:.55s}.entra .op:nth-of-type(3){animation-delay:.75s}.entra .op:nth-of-type(4){animation-delay:.95s}
+.entra h1{animation:cai .8s cubic-bezier(.2,1.6,.5,1) both,brilho 2.4s 1s ease-in-out infinite}
+.entra .cartao{animation:surge .5s ease-out both}
+.entra .cartao:nth-child(2){animation-delay:.15s}.entra .cartao:nth-child(3){animation-delay:.3s}.entra .cartao:nth-child(4){animation-delay:.45s}
+.barra{animation:cresce .9s ease-out both;transform-origin:bottom;box-shadow:0 0 .8em #ffd23f80}
+#fini{animation:respira 3.5s ease-in-out infinite}
+#fini.pula{animation:pula .8s ease-out,respira 3.5s .8s ease-in-out infinite}
+.pop{animation:surge .4s cubic-bezier(.2,1.8,.5,1)}
+#escada li.agora{animation:pulsa 1.2s ease-in-out infinite;box-shadow:0 0 1em #ffd23f}
+body[data-fase=suspense]{animation:escurece 3s forwards}
+body[data-fase=suspense] #luzes{animation-duration:8s}
+body[data-fase=suspense] #fini{animation:respira .5s ease-in-out infinite}
+body[data-fase=certo]{background:radial-gradient(circle at 50% 30%,#178a55,#0b3045 60%,#04051c)}
+body[data-fase=errado]{background:radial-gradient(circle at 50% 30%,#8a1f45,#260b35 60%,#04051c)}
+.treme{animation:treme .6s}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes sobe{to{transform:translateY(-115vh) rotate(60deg)}}
+@keyframes brilho{50%{text-shadow:0 .08em 0 #9a5b00,0 0 .6em #ffd23f}}
+@keyframes pulsa{50%{transform:scale(1.035)}}
+@keyframes acerto{50%{transform:scale(1.06);filter:brightness(1.5)}}
+@keyframes treme{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+@keyframes cai{from{opacity:0;transform:translateY(-60px) scale(.8)}}
+@keyframes desliza{from{opacity:0;transform:translateX(-60px)}}
+@keyframes surge{from{opacity:0;transform:scale(.4)}}
+@keyframes cresce{from{transform:scaleY(0)}}
+@keyframes balanca{50%{transform:rotate(4deg) translateY(-6px)}}
+@keyframes vira{from{transform:rotateY(180deg) scale(1.3)}}
+@keyframes respira{50%{transform:scale(1.035)}}
+@keyframes pula{30%{transform:translateY(-12%) rotate(-7deg)}60%{transform:translateY(0) rotate(6deg)}}
+@keyframes escurece{to{filter:brightness(.75) saturate(1.4)}}
+
+/* fotos maiores */
+.cartao .avatar{border-width:.3em}
+.cartao .avatar{animation:flutua 3.2s ease-in-out infinite;box-shadow:0 0 1.2em #ffd23f70}
+.cartao:nth-child(2) .avatar{animation-delay:.5s}.cartao:nth-child(3) .avatar{animation-delay:1s}.cartao:nth-child(4) .avatar{animation-delay:1.5s}
+#daVez{width:8em;height:8em;border-width:.3em;animation:aura 1.8s ease-in-out infinite}
+/* mais animação */
+.titulo i{display:inline-block;font-style:normal;animation:onda 2.2s ease-in-out infinite}
+.chuva{position:fixed;top:-70px;pointer-events:none;z-index:18;animation:caindo linear both}
+.carimbo{position:fixed;left:50%;top:50%;z-index:25;pointer-events:none;white-space:nowrap;font-family:"Lilita One","Fredoka",sans-serif;font-size:clamp(30px,6vw,110px);padding:.15em .6em;border-radius:.4em;border:.08em solid #fff;box-shadow:0 0 1em #000a;animation:carimbo 1.9s both}
+.carimbo.bom{background:#12a04a}.carimbo.ruim{background:#c0202f}.carimbo.duvida{background:#3a2bb8}
+.apresenta{position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle,#2b3fb8f5,#04051cfa 70%);display:flex;align-items:center;justify-content:center;text-align:center;animation:some 2.6s both}
+.apresenta div{display:flex;flex-direction:column;align-items:center;gap:2vh;font-size:clamp(20px,4vh,48px)}
+.apresenta img{width:min(55vh,75vw);height:min(55vh,75vw);border-radius:50%;border:8px solid #ffd23f;box-shadow:0 0 60px #ffd23f;animation:giraEntra .9s cubic-bezier(.2,1.4,.5,1) both}
+.apresenta b{font-family:"Lilita One","Fredoka",sans-serif;color:#ffd23f;font-size:2em;animation:cai .6s .5s both}
+body[data-fase=suspense] .pergunta{animation:coracao .75s ease-in-out infinite}
+.pergunta{position:relative;overflow:hidden}
+.pergunta:after{content:"";position:absolute;top:0;bottom:0;width:18%;left:-30%;background:linear-gradient(100deg,transparent,#ffffff38,transparent);animation:reflexo 3.5s linear infinite}
+@keyframes flutua{50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes aura{50%{box-shadow:0 0 1.6em .3em #ffd23f;transform:scale(1.06)}}
+@keyframes onda{0%,60%,100%{transform:none}30%{transform:translateY(-.25em) rotate(-6deg)}}
+@keyframes caindo{to{transform:translateY(115vh) rotate(360deg)}}
+@keyframes carimbo{0%{opacity:0;transform:translate(-50%,-50%) scale(3) rotate(-25deg)}20%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-7deg)}80%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(-7deg)}100%{opacity:0;transform:translate(-50%,-90%) scale(.8) rotate(-7deg)}}
+@keyframes some{0%{opacity:0}10%,82%{opacity:1}100%{opacity:0}}
+@keyframes giraEntra{from{transform:scale(0) rotate(-360deg)}}
+@keyframes coracao{15%{transform:scale(1.04)}30%{transform:scale(1)}45%{transform:scale(1.03)}}
+@keyframes reflexo{60%,100%{left:130%}}

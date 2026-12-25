@@ -1,0 +1,24 @@
+SHOW DA FINI - como colocar no ar (grátis)
+
+1. No computador, abra  https://app.netlify.com/drop
+2. Arraste o arquivo ShowDaFini.zip inteiro para a página.
+3. Crie a conta grátis quando pedir (sem isso o site fica com senha e é apagado).
+4. Se o site aparecer como "Private", clique em "Make public".
+5. O endereço que aparecer é o LINK DA TV. Ex.: https://nome.netlify.app
+6. Os celulares usam o QR code (ou o link) que aparece na tela da TV.
+
+No dia: abra o link da TV, clique em "Ligar som" e "Tela cheia",
+cada um lê o QR code e toca no próprio nome. Todos precisam de internet.
+Deixe a aba da TV aberta durante o jogo.
+
+REGRAS
+16 perguntas, cada vez mais difíceis, até a do Chocolate.
+A TV mostra pergunta e opções; o celular tem só os botões A, B, C, D e as ajudas.
+Cartas, Universitários e FiniIA: 1 vez cada. Pulos: 3.
+Na pergunta do Chocolate não vale ajuda. Errou, acabou a vez.
+Empate: ganha quem usou menos ajudas.
+
+
+PERGUNTAS: são mais de 400, sorteadas na hora e sem repetir (a TV lembra das que já saíram).
+"Mais fácil": botão na tela inicial, embaixo de cada nome (bom para as crianças).
+Para mudar perguntas, edite perguntas.js: a primeira alternativa de cada linha é a certa.

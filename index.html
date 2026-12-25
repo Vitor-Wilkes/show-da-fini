@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Show da Fini</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+body{font-size:min(1.45vw,2.5vh);height:100vh;overflow:hidden}
+#palco{display:grid;grid-template-columns:23% 1fr;gap:1.2em;height:100vh;padding:1em}
+aside{display:flex;flex-direction:column;align-items:center;gap:.7em;min-height:0}
+#fini{width:100%;max-width:38vh;aspect-ratio:1;box-shadow:0 0 0 .35em #ffffff30,0 0 2.5em #ffd23f90}
+.nivel{font-size:.7em;margin-top:.5em;padding:.3em .7em;border-color:#7f8cff}
+#fala{background:#fff;color:#141b6e;border-radius:1em;padding:.7em .9em;text-align:center;font-weight:bold;position:relative;width:100%}
+#fala:before{content:"";position:absolute;top:-.7em;left:calc(50% - .7em);border:.7em solid transparent;border-top:0;border-bottom-color:#fff}
+main{display:flex;flex-direction:column;justify-content:center;gap:.9em;min-width:0;min-height:0}
+h1{text-align:center;font-size:3.2em;color:#ffd23f;text-shadow:0 .08em 0 #9a5b00;line-height:1}
+.pergunta{font-size:1.55em}
+#ops{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+#ops .op{font-size:1.25em;min-height:3em}
+.linha{display:flex;gap:.7em;justify-content:center;align-items:center;flex-wrap:wrap}
+.cartao{background:#0d1257;border:2px solid #7f8cff;border-radius:1em;padding:.5em;text-align:center;min-width:8.5em}
+#centro .linha{gap:.5em}
+#qr{flex:none}
+.cartao .avatar{width:8.8em;height:8.8em;margin:.2em auto .4em}
+.ajuda{border:2px solid #ffd23f;border-radius:999px;padding:.25em .8em}.ajuda.usada{opacity:.3;text-decoration:line-through}
+.barras{display:flex;gap:1.2em;justify-content:center;align-items:flex-end;height:7em}
+.barra{width:3em;background:#ffd23f;border-radius:.3em .3em 0 0}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.2em;height:100%}
+#qr{background:#fff;padding:.5em;border-radius:.6em;width:11em}#qr svg{display:block;width:100%;height:auto}
+.on{color:#5dff8f}.off{color:#8a90c0}
+#canto{position:fixed;left:.6em;bottom:.6em;display:flex;gap:.4em;font-size:.75em;opacity:.7}
+#centro h1{font-size:3.2em}
+.cartao{min-width:0!important}
+#contador{border:3px solid #ffd23f;border-radius:999px;padding:.3em 1em;font-size:1.3em;background:#0d1257;margin-left:.5em}
+#contador b{color:#ffd23f;font-size:1.5em}
+#cartoes{display:flex;justify-content:center;gap:.8em;flex-wrap:nowrap}
+#cartoes .cartao{min-width:0}
+#cartoes .avatar{width:min(10em,13vw);height:min(10em,13vw)}
+</style></head><body>
+<div id="luzes"></div>
+<div id="palco">
+  <aside><img id="fini" class="avatar" src="img/fini.jpg" alt="Fini"><div id="fala">Au au! Conectando...</div><div id="ajudas" class="linha"></div></aside>
+  <main id="centro"></main>
+</div>
+<div id="canto"><button id="bSom">🔇 Ligar som</button><button id="bTela">⛶ Tela cheia</button><button id="bReset">↺ Novo jogo</button></div>
+<script src="lib/mqtt.min.js"></script><script src="lib/qrcode.js"></script>
+<script src="config.js"></script><script src="comum.js"></script><script src="efeitos.js"></script><script src="perguntas.js"></script><script src="tv.js"></script>
+</body></html>

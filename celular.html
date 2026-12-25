@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Show da Fini - Celular</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+body{font-size:17px;padding:14px;max-width:480px;margin:0 auto}
+#tela{display:flex;flex-direction:column;gap:12px}
+h1{color:#ffd23f;text-align:center;font-size:1.8em}h2,p{text-align:center}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grade button{border-radius:18px;padding:10px}.grade .avatar{width:100%;aspect-ratio:1;margin-bottom:6px}
+.topo{display:flex;align-items:center;gap:10px}.topo .avatar{width:96px;height:96px}.topo button{margin-left:auto;font-size:.75em}
+.fala{display:flex;gap:10px;align-items:center;background:#fff;color:#141b6e;border-radius:16px;padding:8px 12px;font-weight:bold}
+.fala .avatar{width:54px;height:54px;flex:none}
+.grande{font-size:1.2em;padding:.8em;width:100%}
+.aj{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aj button{font-size:1em;padding:.8em .4em}
+.conta{font-size:1.15em}.conta b{color:#ffd23f;font-size:1.6em}
+.olhe{font-size:1.6em;font-weight:bold;padding:1.5em 0}
+.letras{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.letra{font-family:"Lilita One","Fredoka",sans-serif;font-size:3.4em;height:2.1em;border-radius:22px;border:4px solid #fff;padding:0;box-shadow:0 6px 0 #05072a}
+.l0{background:linear-gradient(#ff5c6c,#b81d32)}.l1{background:linear-gradient(#4aa8ff,#175fb8)}.l2{background:linear-gradient(#ffc13d,#c77a00)}.l3{background:linear-gradient(#41d977,#0f8a3f)}
+.letra:disabled{opacity:.6}
+.letra.sel{background:#fff;color:#1a1455;opacity:1;animation:pulsa .9s ease-in-out infinite}
+.letra.certa{background:#12a04a;opacity:1;animation:acerto .45s 4}.letra.errada{background:#c0202f;opacity:1;animation:treme .5s}
+.letra.fora{visibility:hidden}
+</style></head><body><div id="luzes"></div><div id="tela"></div>
+<script src="lib/mqtt.min.js"></script><script src="config.js"></script><script src="comum.js"></script><script src="efeitos.js"></script><script src="celular.js"></script>
+</body></html>
